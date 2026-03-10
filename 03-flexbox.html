@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Flexbox - Examples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .example-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .code-example {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.85em;
+        }
+
+        /* Flexbox Container */
+        .flex-container {
+            display: flex;
+            background-color: #ecf0f1;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border: 2px solid #bdc3c7;
+        }
+
+        .flex-item {
+            background-color: #3498db;
+            color: white;
+            padding: 20px;
+            margin: 5px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            flex: 1;
+            min-width: 80px;
+        }
+
+        /* Flex Direction Examples */
+        .flex-row {
+            flex-direction: row;
+        }
+
+        .flex-row-reverse {
+            flex-direction: row-reverse;
+        }
+
+        .flex-column {
+            flex-direction: column;
+        }
+
+        .flex-column-reverse {
+            flex-direction: column-reverse;
+        }
+
+        /* Justify Content Examples */
+        .justify-flex-start {
+            justify-content: flex-start;
+        }
+
+        .justify-flex-end {
+            justify-content: flex-end;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .justify-space-between {
+            justify-content: space-between;
+        }
+
+        .justify-space-around {
+            justify-content: space-around;
+        }
+
+        .justify-space-evenly {
+            justify-content: space-evenly;
+        }
+
+        /* Align Items Examples */
+        .align-flex-start {
+            align-items: flex-start;
+            height: 150px;
+        }
+
+        .align-flex-end {
+            align-items: flex-end;
+            height: 150px;
+        }
+
+        .align-center {
+            align-items: center;
+            height: 150px;
+        }
+
+        .align-baseline {
+            align-items: baseline;
+            height: 150px;
+        }
+
+        .align-stretch {
+            align-items: stretch;
+            height: 150px;
+        }
+
+        .align-stretch .flex-item {
+            flex: none;
+            width: 80px;
+        }
+
+        /* Flex Wrap Examples */
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+
+        .flex-nowrap {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+        }
+
+        .flex-wrap-reverse {
+            flex-wrap: wrap-reverse;
+        }
+
+        /* Flex Item Properties */
+        .flex-grow-demo .flex-item:nth-child(1) {
+            flex-grow: 1;
+        }
+
+        .flex-grow-demo .flex-item:nth-child(2) {
+            flex-grow: 2;
+        }
+
+        .flex-grow-demo .flex-item:nth-child(3) {
+            flex-grow: 3;
+        }
+
+        .flex-shrink-demo {
+            width: 400px;
+        }
+
+        .flex-shrink-demo .flex-item:nth-child(1) {
+            flex-shrink: 1;
+            flex-basis: 200px;
+        }
+
+        .flex-shrink-demo .flex-item:nth-child(2) {
+            flex-shrink: 2;
+            flex-basis: 200px;
+        }
+
+        .flex-shrink-demo .flex-item:nth-child(3) {
+            flex-shrink: 3;
+            flex-basis: 200px;
+        }
+
+        /* Order Property */
+        .order-demo .flex-item:nth-child(1) {
+            order: 3;
+        }
+
+        .order-demo .flex-item:nth-child(2) {
+            order: 1;
+        }
+
+        .order-demo .flex-item:nth-child(3) {
+            order: 2;
+        }
+
+        /* Align Self */
+        .align-self-demo {
+            height: 150px;
+            align-items: center;
+        }
+
+        .align-self-demo .flex-item:nth-child(1) {
+            align-self: flex-start;
+        }
+
+        .align-self-demo .flex-item:nth-child(2) {
+            align-self: center;
+        }
+
+        .align-self-demo .flex-item:nth-child(3) {
+            align-self: flex-end;
+        }
+
+        /* Practical Examples */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2c3e50;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .navbar-menu a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .navbar-menu a:hover {
+            color: #3498db;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            background-color: #3498db;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #bdc3c7;
+            text-align: center;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSS Flexbox - Complete Examples</h1>
+
+        <!-- Flex Direction -->
+        <div class="example-section">
+            <div class="example-title">1. Flex Direction</div>
+            <p>Controls the direction in which flex items are placed.</p>
+
+            <h3>Row (default)</h3>
+            <div class="flex-container flex-row">
+                <div class="flex-item">1</div>
+                <div class="flex-item">2</div>
+                <div class="flex-item">3</div>
+            </div>
+
+            <h3>Row Reverse</h3>
+            <div class="flex-container flex-row-reverse">
+                <div class="flex-item">1</div>
+                <div class="flex-item">2</div>
+                <div class="flex-item">3</div>
+            </div>
+
+            <h3>Column</h3>
+            <div class="flex-container flex-column">
+                <div class="flex-item">1</div>
+                <div class="flex-item">2</div>
+                <div class="flex-item">3</div>
+            </div>
+
+            <h3>Column Reverse</h3>
+            <div class="flex-container flex-column-reverse">
+                <div class="flex-item">1</div>
+                <div class="flex-item">2</div>
+                <div class="flex-item">3</div>
+            </div>
+
+            <div class="code-example">
+.flex-row { flex-direction: row; }
+.flex-row-reverse { flex-direction: row-reverse; }
+.flex-column { flex-direction: column; }
+.flex-column-reverse { flex-direction: column-reverse; }
+            </div>
+        </div>
+
+        <!-- Justify Content -->
+        <div class="example-section">
+            <div class="example-title">2. Justify Content - Aligning Along Main Axis</div>
+            <p>Aligns flex items along the main axis (horizontally in row direction).</p>
+
+            <h3>flex-start (default)</h3>
+            <div class="flex-container justify-flex-start">
+                <div class="flex-item" style="flex: none; width: 80px;">1</div>
+                <div class="flex-item" style="flex: none; width: 80px;">2</div>
+                <div class="flex-item" style="flex: none; width: 80px;">3</div>
+            </div>
+
+            <h3>flex-end</h3>
+            <div class="flex-container justify-flex-end">
+                <div class="flex-item" style="flex: none; width: 80px;">1</div>
+                <div class="flex-item" style="flex: none; width: 80px;">2</div>
+                <div class="flex-item" style="flex: none; width: 80px;">3</div>
+            </div>
+
+            <h3>center</h3>
+            <div class="flex-container justify-center">
+                <div class="flex-item" style="flex: none; width: 80px;">1</div>
+                <div class="flex-item" style="flex: none; width: 80px;">2</div>
+                <div class="flex-item" style="flex: none; width: 80px;">3</div>
+            </div>
+
+            <h3>space-between</h3>
+            <div class="flex-container justify-space-between">
+                <div class="flex-item" style="flex: none; width: 80px;">1</div>
+                <div class="flex-item" style="flex: none; width: 80px;">2</div>
+                <div class="flex-item" style="flex: none; width: 80px;">3</div>
+            </div>
+
+            <h3>space-around</h3>
+            <div class="flex-container justify-space-around">
+                <div class="flex-item" style="flex: none; width: 80px;">1</div>
+                <div class="flex-item" style="flex: none; width: 80px;">2</div>
+                <div class="flex-item" style="flex: none; width: 80px;">3</div>
+            </div>
+
+            <h3>space-evenly</h3>
+            <div class="flex-container justify-space-evenly">
+                <div class="flex-item" style="flex: none; width: 80px;">1</div>
+                <div class="flex-item" style="flex: none; width: 80px;">2</div>
+                <div class="flex-item" style="flex: none; width: 80px;">3</div>
+            </div>
+
+            <div class="code-example">
+.justify-flex-start { justify-content: flex-start; }
+.justify-flex-end { justify-content: flex-end; }
+.justify-center { justify-content: center; }
+.justify-space-between { justify-content: space-between; }
+.justify-space-around { justify-content: space-around; }
+.justify-space-evenly { justify-content: space-evenly; }
+            </div>
+        </div>
+
+        <!-- Align Items -->
+        <div class="example-section">
+            <div class="example-title">3. Align Items - Aligning Along Cross Axis</div>
+            <p>Aligns flex items along the cross axis (vertically in row direction).</p>
+
+            <h3>flex-start</h3>
+            <div class="flex-container align-flex-start">
+                <div class="flex-item" style="flex: none; width: 80px;">1</div>
+                <div class="flex-item" style="flex: none; width: 80px;">2</div>
+                <div class="flex-item" style="flex: none; width: 80px;">3</div>
+            </div>
+
+            <h3>flex-end</h3>
+            <div class="flex-container align-flex-end">
+                <div class="flex-item" style="flex: none; width: 80px;">1</div>
+                <div class="flex-item" style="flex: none; width: 80px;">2</div>
+                <div class="flex-item" style="flex: none; width: 80px;">3</div>
+            </div>
+
+            <h3>center</h3>
+            <div class="flex-container align-center">
+                <div class="flex-item" style="flex: none; width: 80px;">1</div>
+                <div class="flex-item" style="flex: none; width: 80px;">2</div>
+                <div class="flex-item" style="flex: none; width: 80px;">3</div>
+            </div>
+
+            <h3>stretch (default)</h3>
+            <div class="flex-container align-stretch">
+                <div class="flex-item">1</div>
+                <div class="flex-item">2</div>
+                <div class="flex-item">3</div>
+            </div>
+
+            <div class="code-example">
+.align-flex-start { align-items: flex-start; }
+.align-flex-end { align-items: flex-end; }
+.align-center { align-items: center; }
+.align-stretch { align-items: stretch; }
+            </div>
+        </div>
+
+        <!-- Flex Wrap -->
+        <div class="example-section">
+            <div class="example-title">4. Flex Wrap - Wrapping Flex Items</div>
+            <p>Controls whether flex items wrap to multiple lines.</p>
+
+            <h3>wrap</h3>
+            <div class="flex-container flex-wrap">
+                <div class="flex-item" style="flex: none; width: 150px;">Item 1</div>
+                <div class="flex-item" style="flex: none; width: 150px;">Item 2</div>
+                <div class="flex-item" style="flex: none; width: 150px;">Item 3</div>
+                <div class="flex-item" style="flex: none; width: 150px;">Item 4</div>
+            </div>
+
+            <div class="code-example">
+.flex-wrap { flex-wrap: wrap; }
+            </div>
+        </div>
+
+        <!-- Flex Grow -->
+        <div class="example-section">
+            <div class="example-title">5. Flex Grow - Growing Flex Items</div>
+            <p>Controls how much a flex item grows relative to other items.</p>
+            <div class="flex-container flex-grow-demo">
+                <div class="flex-item">Grow: 1</div>
+                <div class="flex-item">Grow: 2</div>
+                <div class="flex-item">Grow: 3</div>
+            </div>
+            <div class="code-example">
+.flex-item:nth-child(1) { flex-grow: 1; }
+.flex-item:nth-child(2) { flex-grow: 2; }
+.flex-item:nth-child(3) { flex-grow: 3; }
+            </div>
+        </div>
+
+        <!-- Order -->
+        <div class="example-section">
+            <div class="example-title">6. Order - Changing Item Order</div>
+            <p>Controls the order of flex items without changing HTML structure.</p>
+            <div class="flex-container order-demo">
+                <div class="flex-item">Order: 3</div>
+                <div class="flex-item">Order: 1</div>
+                <div class="flex-item">Order: 2</div>
+            </div>
+            <div class="code-example">
+.flex-item:nth-child(1) { order: 3; }
+.flex-item:nth-child(2) { order: 1; }
+.flex-item:nth-child(3) { order: 2; }
+            </div>
+        </div>
+
+        <!-- Align Self -->
+        <div class="example-section">
+            <div class="example-title">7. Align Self - Individual Item Alignment</div>
+            <p>Overrides align-items for individual flex items.</p>
+            <div class="flex-container align-self-demo">
+                <div class="flex-item" style="flex: none; width: 80px;">flex-start</div>
+                <div class="flex-item" style="flex: none; width: 80px;">center</div>
+                <div class="flex-item" style="flex: none; width: 80px;">flex-end</div>
+            </div>
+            <div class="code-example">
+.flex-item:nth-child(1) { align-self: flex-start; }
+.flex-item:nth-child(2) { align-self: center; }
+.flex-item:nth-child(3) { align-self: flex-end; }
+            </div>
+        </div>
+
+        <!-- Practical Example: Navbar -->
+        <div class="example-section">
+            <div class="example-title">8. Practical Example: Navigation Bar</div>
+            <nav class="navbar">
+                <div class="navbar-brand">MyWebsite</div>
+                <ul class="navbar-menu">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="code-example">
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+            </div>
+        </div>
+
+        <!-- Practical Example: Card Layout -->
+        <div class="example-section">
+            <div class="example-title">9. Practical Example: Card Layout</div>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">Card 1</div>
+                    <div class="card-body">This is a responsive card layout using Flexbox.</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Card 2</div>
+                    <div class="card-body">Cards automatically wrap on smaller screens.</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Card 3</div>
+                    <div class="card-body">Each card takes equal space with flex: 1.</div>
+                </div>
+            </div>
+            <div class="code-example">
+.card-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 250px;
+}
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Master Flexbox to create flexible, responsive layouts with ease!</p>
+        </div>
+    </div>
+</body>
+</html>

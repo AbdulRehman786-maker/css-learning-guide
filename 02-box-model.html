@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Box Model - Examples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .example-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .code-example {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+
+        /* Box Model Visualization */
+        .box-model-demo {
+            background-color: #e8f4f8;
+            padding: 40px;
+            margin: 20px 0;
+            border: 3px solid #3498db;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .box-model-demo p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+
+        /* Content Box */
+        .content-box {
+            background-color: #3498db;
+            color: white;
+            padding: 20px;
+            margin: 20px;
+            border: 5px solid #2980b9;
+            width: 300px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Padding Examples */
+        .padding-small {
+            background-color: #27ae60;
+            color: white;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #229954;
+        }
+
+        .padding-medium {
+            background-color: #27ae60;
+            color: white;
+            padding: 20px;
+            margin: 10px 0;
+            border: 2px solid #229954;
+        }
+
+        .padding-large {
+            background-color: #27ae60;
+            color: white;
+            padding: 40px;
+            margin: 10px 0;
+            border: 2px solid #229954;
+        }
+
+        /* Margin Examples */
+        .margin-small {
+            background-color: #e74c3c;
+            color: white;
+            padding: 15px;
+            margin: 10px;
+            border: 2px solid #c0392b;
+        }
+
+        .margin-medium {
+            background-color: #e74c3c;
+            color: white;
+            padding: 15px;
+            margin: 20px;
+            border: 2px solid #c0392b;
+        }
+
+        .margin-large {
+            background-color: #e74c3c;
+            color: white;
+            padding: 15px;
+            margin: 40px;
+            border: 2px solid #c0392b;
+        }
+
+        /* Border Examples */
+        .border-solid {
+            padding: 15px;
+            margin: 10px 0;
+            border: 3px solid #9b59b6;
+            background-color: #f4ecf7;
+        }
+
+        .border-dashed {
+            padding: 15px;
+            margin: 10px 0;
+            border: 3px dashed #9b59b6;
+            background-color: #f4ecf7;
+        }
+
+        .border-dotted {
+            padding: 15px;
+            margin: 10px 0;
+            border: 3px dotted #9b59b6;
+            background-color: #f4ecf7;
+        }
+
+        .border-double {
+            padding: 15px;
+            margin: 10px 0;
+            border: 5px double #9b59b6;
+            background-color: #f4ecf7;
+        }
+
+        /* Border Radius Examples */
+        .border-radius-small {
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #f39c12;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .border-radius-medium {
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #f39c12;
+            color: white;
+            border-radius: 15px;
+        }
+
+        .border-radius-large {
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #f39c12;
+            color: white;
+            border-radius: 50px;
+        }
+
+        .border-radius-circle {
+            width: 150px;
+            height: 150px;
+            background-color: #f39c12;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-weight: bold;
+        }
+
+        /* Box Sizing Examples */
+        .box-sizing-content {
+            width: 300px;
+            padding: 20px;
+            border: 5px solid #e74c3c;
+            background-color: #fadbd8;
+            margin: 10px 0;
+            box-sizing: content-box;
+        }
+
+        .box-sizing-border {
+            width: 300px;
+            padding: 20px;
+            border: 5px solid #27ae60;
+            background-color: #d5f4e6;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        /* Box Shadow Examples */
+        .shadow-small {
+            padding: 20px;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .shadow-medium {
+            padding: 20px;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .shadow-large {
+            padding: 20px;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .shadow-inset {
+            padding: 20px;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Box Outline Examples */
+        .outline-example {
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #ecf0f1;
+            border: 2px solid #34495e;
+            outline: 3px dashed #e74c3c;
+            outline-offset: 5px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #bdc3c7;
+            text-align: center;
+            color: #7f8c8d;
+        }
+
+        .comparison-container {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .comparison-item {
+            flex: 1;
+            min-width: 250px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSS Box Model - Complete Examples</h1>
+
+        <!-- Box Model Overview -->
+        <div class="example-section">
+            <div class="example-title">1. Box Model Overview</div>
+            <p>Every element in CSS is composed of four layers: Content, Padding, Border, and Margin.</p>
+            <div class="box-model-demo">
+                <div style="background-color: #3498db; padding: 10px; margin: 10px; border: 2px solid #2980b9;">
+                    <div style="background-color: #2c3e50; color: white; padding: 20px;">
+                        <p style="margin: 0; font-weight: bold;">Content</p>
+                    </div>
+                    <p>Padding</p>
+                </div>
+                <p>Border</p>
+                <p>Margin</p>
+            </div>
+        </div>
+
+        <!-- Content Box -->
+        <div class="example-section">
+            <div class="example-title">2. Content Box</div>
+            <p>The content box contains the actual content of the element.</p>
+            <div class="content-box">
+                This is the content box
+            </div>
+            <div class="code-example">
+.content-box {
+    width: 300px;
+    background-color: #3498db;
+    color: white;
+    padding: 20px;
+    margin: 20px;
+    border: 5px solid #2980b9;
+}
+            </div>
+        </div>
+
+        <!-- Padding Examples -->
+        <div class="example-section">
+            <div class="example-title">3. Padding - Space Inside the Border</div>
+            <p>Padding creates space inside the element, between the content and the border.</p>
+            <div class="padding-small">Small Padding (10px)</div>
+            <div class="padding-medium">Medium Padding (20px)</div>
+            <div class="padding-large">Large Padding (40px)</div>
+            <div class="code-example">
+.padding-small { padding: 10px; }
+.padding-medium { padding: 20px; }
+.padding-large { padding: 40px; }
+            </div>
+        </div>
+
+        <!-- Margin Examples -->
+        <div class="example-section">
+            <div class="example-title">4. Margin - Space Outside the Border</div>
+            <p>Margin creates space outside the element, between the border and other elements.</p>
+            <div class="margin-small">Small Margin (10px)</div>
+            <div class="margin-medium">Medium Margin (20px)</div>
+            <div class="margin-large">Large Margin (40px)</div>
+            <div class="code-example">
+.margin-small { margin: 10px; }
+.margin-medium { margin: 20px; }
+.margin-large { margin: 40px; }
+            </div>
+        </div>
+
+        <!-- Border Examples -->
+        <div class="example-section">
+            <div class="example-title">5. Border - Surrounding the Padding</div>
+            <p>The border surrounds the padding and content. It can have different styles, widths, and colors.</p>
+            <div class="border-solid">Solid Border</div>
+            <div class="border-dashed">Dashed Border</div>
+            <div class="border-dotted">Dotted Border</div>
+            <div class="border-double">Double Border</div>
+            <div class="code-example">
+.border-solid { border: 3px solid #9b59b6; }
+.border-dashed { border: 3px dashed #9b59b6; }
+.border-dotted { border: 3px dotted #9b59b6; }
+.border-double { border: 5px double #9b59b6; }
+            </div>
+        </div>
+
+        <!-- Border Radius Examples -->
+        <div class="example-section">
+            <div class="example-title">6. Border Radius - Rounded Corners</div>
+            <p>Border radius creates rounded corners on elements.</p>
+            <div class="border-radius-small">Small Radius (5px)</div>
+            <div class="border-radius-medium">Medium Radius (15px)</div>
+            <div class="border-radius-large">Large Radius (50px)</div>
+            <div class="border-radius-circle">Circle (50%)</div>
+            <div class="code-example">
+.border-radius-small { border-radius: 5px; }
+.border-radius-medium { border-radius: 15px; }
+.border-radius-large { border-radius: 50px; }
+.border-radius-circle { border-radius: 50%; }
+            </div>
+        </div>
+
+        <!-- Box Sizing Examples -->
+        <div class="example-section">
+            <div class="example-title">7. Box Sizing - How Width and Height are Calculated</div>
+            <p>Box sizing determines whether padding and border are included in the width and height calculations.</p>
+            <div class="comparison-container">
+                <div class="comparison-item">
+                    <h3 style="color: #e74c3c;">content-box (default)</h3>
+                    <div class="box-sizing-content">
+                        Width: 300px
+                        Padding: 20px
+                        Border: 5px
+                        Total: 350px
+                    </div>
+                </div>
+                <div class="comparison-item">
+                    <h3 style="color: #27ae60;">border-box</h3>
+                    <div class="box-sizing-border">
+                        Width: 300px (includes padding and border)
+                        Total: 300px
+                    </div>
+                </div>
+            </div>
+            <div class="code-example">
+/* content-box: width = content only */
+.box-sizing-content { box-sizing: content-box; }
+
+/* border-box: width = content + padding + border */
+.box-sizing-border { box-sizing: border-box; }
+            </div>
+        </div>
+
+        <!-- Box Shadow Examples -->
+        <div class="example-section">
+            <div class="example-title">8. Box Shadow - Adding Shadows to Elements</div>
+            <p>Box shadow adds shadow effects around elements.</p>
+            <div class="shadow-small">Small Shadow (2px 2px 5px)</div>
+            <div class="shadow-medium">Medium Shadow (5px 5px 15px)</div>
+            <div class="shadow-large">Large Shadow (10px 10px 30px)</div>
+            <div class="shadow-inset">Inset Shadow</div>
+            <div class="code-example">
+.shadow-small { box-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
+.shadow-medium { box-shadow: 5px 5px 15px rgba(0,0,0,0.2); }
+.shadow-large { box-shadow: 10px 10px 30px rgba(0,0,0,0.3); }
+.shadow-inset { box-shadow: inset 0 0 10px rgba(0,0,0,0.2); }
+            </div>
+        </div>
+
+        <!-- Outline Examples -->
+        <div class="example-section">
+            <div class="example-title">9. Outline - Drawing Around the Border</div>
+            <p>Outline is similar to border but does not take up space in the box model.</p>
+            <div class="outline-example">
+                This element has an outline with an offset
+            </div>
+            <div class="code-example">
+.outline-example {
+    border: 2px solid #34495e;
+    outline: 3px dashed #e74c3c;
+    outline-offset: 5px;
+}
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Master the CSS Box Model to understand how elements are sized and spaced!</p>
+        </div>
+    </div>
+</body>
+</html>

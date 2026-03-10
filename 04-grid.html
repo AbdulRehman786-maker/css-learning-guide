@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid - Examples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .example-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .code-example {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.85em;
+        }
+
+        /* Grid Container */
+        .grid-container {
+            display: grid;
+            background-color: #ecf0f1;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border: 2px solid #bdc3c7;
+            gap: 10px;
+        }
+
+        .grid-item {
+            background-color: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Grid Template Columns Examples */
+        .grid-2-columns {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .grid-3-columns {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .grid-4-columns {
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+        }
+
+        .grid-auto-fit {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+
+        .grid-auto-fill {
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+
+        .grid-mixed-units {
+            grid-template-columns: 200px 1fr 1fr;
+        }
+
+        /* Grid Template Rows Examples */
+        .grid-rows {
+            grid-template-rows: 100px 150px 100px;
+        }
+
+        /* Gap Examples */
+        .grid-gap-small {
+            gap: 5px;
+        }
+
+        .grid-gap-medium {
+            gap: 15px;
+        }
+
+        .grid-gap-large {
+            gap: 25px;
+        }
+
+        .grid-gap-different {
+            row-gap: 10px;
+            column-gap: 20px;
+        }
+
+        /* Justify Content Examples */
+        .grid-justify-start {
+            justify-content: start;
+        }
+
+        .grid-justify-end {
+            justify-content: end;
+        }
+
+        .grid-justify-center {
+            justify-content: center;
+        }
+
+        .grid-justify-space-between {
+            justify-content: space-between;
+        }
+
+        .grid-justify-space-around {
+            justify-content: space-around;
+        }
+
+        /* Align Content Examples */
+        .grid-align-start {
+            align-content: start;
+            height: 300px;
+        }
+
+        .grid-align-end {
+            align-content: end;
+            height: 300px;
+        }
+
+        .grid-align-center {
+            align-content: center;
+            height: 300px;
+        }
+
+        .grid-align-space-between {
+            align-content: space-between;
+            height: 300px;
+        }
+
+        /* Grid Item Spanning */
+        .span-2-columns {
+            grid-column: span 2;
+        }
+
+        .span-3-columns {
+            grid-column: span 3;
+        }
+
+        .span-2-rows {
+            grid-row: span 2;
+        }
+
+        /* Grid Areas */
+        .grid-with-areas {
+            grid-template-areas:
+                "header header header"
+                "sidebar main main"
+                "footer footer footer";
+            grid-template-columns: 1fr 2fr 2fr;
+        }
+
+        .grid-header {
+            grid-area: header;
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        .grid-sidebar {
+            grid-area: sidebar;
+            background-color: #e74c3c;
+        }
+
+        .grid-main {
+            grid-area: main;
+            background-color: #27ae60;
+        }
+
+        .grid-footer {
+            grid-area: footer;
+            background-color: #f39c12;
+            color: white;
+        }
+
+        /* Justify Items Examples */
+        .grid-justify-items-start {
+            justify-items: start;
+        }
+
+        .grid-justify-items-center {
+            justify-items: center;
+        }
+
+        .grid-justify-items-end {
+            justify-items: end;
+        }
+
+        .grid-justify-items-start .grid-item,
+        .grid-justify-items-center .grid-item,
+        .grid-justify-items-end .grid-item {
+            width: auto;
+            padding: 10px 20px;
+        }
+
+        /* Align Items Examples */
+        .grid-align-items-start {
+            align-items: start;
+        }
+
+        .grid-align-items-center {
+            align-items: center;
+        }
+
+        .grid-align-items-end {
+            align-items: end;
+        }
+
+        .grid-align-items-start .grid-item,
+        .grid-align-items-center .grid-item,
+        .grid-align-items-end .grid-item {
+            height: auto;
+            padding: 10px 20px;
+        }
+
+        /* Practical Examples */
+        .gallery-grid {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .gallery-item {
+            background-color: #ecf0f1;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .gallery-caption {
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-grid {
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto auto auto;
+            gap: 15px;
+        }
+
+        .dashboard-card {
+            background-color: white;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-card-large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .dashboard-card-medium {
+            grid-column: span 2;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #bdc3c7;
+            text-align: center;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSS Grid - Complete Examples</h1>
+
+        <!-- Grid Template Columns -->
+        <div class="example-section">
+            <div class="example-title">1. Grid Template Columns</div>
+            <p>Defines the columns of the grid.</p>
+
+            <h3>2 Columns (1fr 1fr)</h3>
+            <div class="grid-container grid-2-columns">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">4</div>
+            </div>
+
+            <h3>3 Columns (1fr 1fr 1fr)</h3>
+            <div class="grid-container grid-3-columns">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">4</div>
+                <div class="grid-item">5</div>
+                <div class="grid-item">6</div>
+            </div>
+
+            <h3>4 Columns (1fr 1fr 1fr 1fr)</h3>
+            <div class="grid-container grid-4-columns">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">4</div>
+                <div class="grid-item">5</div>
+                <div class="grid-item">6</div>
+                <div class="grid-item">7</div>
+                <div class="grid-item">8</div>
+            </div>
+
+            <h3>Mixed Units (200px 1fr 1fr)</h3>
+            <div class="grid-container grid-mixed-units">
+                <div class="grid-item">Fixed 200px</div>
+                <div class="grid-item">Flexible 1fr</div>
+                <div class="grid-item">Flexible 1fr</div>
+            </div>
+
+            <div class="code-example">
+.grid-2-columns { grid-template-columns: 1fr 1fr; }
+.grid-3-columns { grid-template-columns: 1fr 1fr 1fr; }
+.grid-mixed-units { grid-template-columns: 200px 1fr 1fr; }
+            </div>
+        </div>
+
+        <!-- Auto Fit and Auto Fill -->
+        <div class="example-section">
+            <div class="example-title">2. Auto Fit and Auto Fill</div>
+            <p>Automatically creates responsive grids that adapt to screen size.</p>
+
+            <h3>Auto Fit (repeat(auto-fit, minmax(150px, 1fr)))</h3>
+            <div class="grid-container grid-auto-fit">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">4</div>
+                <div class="grid-item">5</div>
+            </div>
+
+            <h3>Auto Fill (repeat(auto-fill, minmax(150px, 1fr)))</h3>
+            <div class="grid-container grid-auto-fill">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">4</div>
+                <div class="grid-item">5</div>
+            </div>
+
+            <div class="code-example">
+.grid-auto-fit { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.grid-auto-fill { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+            </div>
+        </div>
+
+        <!-- Grid Template Rows -->
+        <div class="example-section">
+            <div class="example-title">3. Grid Template Rows</div>
+            <p>Defines the rows of the grid.</p>
+            <div class="grid-container grid-3-columns grid-rows">
+                <div class="grid-item">Row 1</div>
+                <div class="grid-item">Row 1</div>
+                <div class="grid-item">Row 1</div>
+                <div class="grid-item">Row 2</div>
+                <div class="grid-item">Row 2</div>
+                <div class="grid-item">Row 2</div>
+                <div class="grid-item">Row 3</div>
+                <div class="grid-item">Row 3</div>
+                <div class="grid-item">Row 3</div>
+            </div>
+            <div class="code-example">
+.grid-rows { grid-template-rows: 100px 150px 100px; }
+            </div>
+        </div>
+
+        <!-- Gap -->
+        <div class="example-section">
+            <div class="example-title">4. Gap - Space Between Grid Items</div>
+            <p>Defines the space between grid items.</p>
+
+            <h3>Small Gap (5px)</h3>
+            <div class="grid-container grid-3-columns grid-gap-small">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+            </div>
+
+            <h3>Medium Gap (15px)</h3>
+            <div class="grid-container grid-3-columns grid-gap-medium">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+            </div>
+
+            <h3>Large Gap (25px)</h3>
+            <div class="grid-container grid-3-columns grid-gap-large">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+            </div>
+
+            <h3>Different Row and Column Gap</h3>
+            <div class="grid-container grid-3-columns grid-gap-different">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">4</div>
+                <div class="grid-item">5</div>
+                <div class="grid-item">6</div>
+            </div>
+
+            <div class="code-example">
+.grid-gap-small { gap: 5px; }
+.grid-gap-different { row-gap: 10px; column-gap: 20px; }
+            </div>
+        </div>
+
+        <!-- Justify Content -->
+        <div class="example-section">
+            <div class="example-title">5. Justify Content - Horizontal Alignment</div>
+            <p>Aligns the grid horizontally within the container.</p>
+
+            <h3>start</h3>
+            <div class="grid-container grid-3-columns grid-justify-start">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+            </div>
+
+            <h3>center</h3>
+            <div class="grid-container grid-3-columns grid-justify-center">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+            </div>
+
+            <h3>space-between</h3>
+            <div class="grid-container grid-3-columns grid-justify-space-between">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+            </div>
+
+            <div class="code-example">
+.grid-justify-start { justify-content: start; }
+.grid-justify-center { justify-content: center; }
+.grid-justify-space-between { justify-content: space-between; }
+            </div>
+        </div>
+
+        <!-- Grid Item Spanning -->
+        <div class="example-section">
+            <div class="example-title">6. Grid Item Spanning</div>
+            <p>Items can span multiple columns or rows.</p>
+
+            <h3>Spanning Columns</h3>
+            <div class="grid-container grid-3-columns">
+                <div class="grid-item span-2-columns">Spans 2 Columns</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">4</div>
+                <div class="grid-item">5</div>
+                <div class="grid-item span-3-columns">Spans 3 Columns</div>
+            </div>
+
+            <div class="code-example">
+.span-2-columns { grid-column: span 2; }
+.span-3-columns { grid-column: span 3; }
+            </div>
+        </div>
+
+        <!-- Grid Areas -->
+        <div class="example-section">
+            <div class="example-title">7. Grid Areas - Named Grid Regions</div>
+            <p>Define named areas for a more semantic grid layout.</p>
+            <div class="grid-container grid-with-areas">
+                <div class="grid-item grid-header">Header</div>
+                <div class="grid-item grid-sidebar">Sidebar</div>
+                <div class="grid-item grid-main">Main Content</div>
+                <div class="grid-item grid-footer">Footer</div>
+            </div>
+            <div class="code-example">
+.grid-with-areas {
+    grid-template-areas:
+        "header header header"
+        "sidebar main main"
+        "footer footer footer";
+}
+.grid-header { grid-area: header; }
+.grid-main { grid-area: main; }
+            </div>
+        </div>
+
+        <!-- Practical Example: Gallery -->
+        <div class="example-section">
+            <div class="example-title">8. Practical Example: Image Gallery</div>
+            <div class="grid-container gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-image">Image 1</div>
+                    <div class="gallery-caption">Gallery Item 1</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image">Image 2</div>
+                    <div class="gallery-caption">Gallery Item 2</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image">Image 3</div>
+                    <div class="gallery-caption">Gallery Item 3</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image">Image 4</div>
+                    <div class="gallery-caption">Gallery Item 4</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image">Image 5</div>
+                    <div class="gallery-caption">Gallery Item 5</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image">Image 6</div>
+                    <div class="gallery-caption">Gallery Item 6</div>
+                </div>
+            </div>
+            <div class="code-example">
+.gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+            </div>
+        </div>
+
+        <!-- Practical Example: Dashboard -->
+        <div class="example-section">
+            <div class="example-title">9. Practical Example: Dashboard Layout</div>
+            <div class="grid-container dashboard-grid">
+                <div class="dashboard-card dashboard-card-large">
+                    <strong>Large Card</strong><br>Spans 2 columns and 2 rows
+                </div>
+                <div class="dashboard-card">
+                    <strong>Card 1</strong><br>Regular size
+                </div>
+                <div class="dashboard-card">
+                    <strong>Card 2</strong><br>Regular size
+                </div>
+                <div class="dashboard-card dashboard-card-medium">
+                    <strong>Medium Card</strong><br>Spans 2 columns
+                </div>
+                <div class="dashboard-card dashboard-card-medium">
+                    <strong>Medium Card</strong><br>Spans 2 columns
+                </div>
+            </div>
+            <div class="code-example">
+.dashboard-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+.dashboard-card-large { grid-column: span 2; grid-row: span 2; }
+.dashboard-card-medium { grid-column: span 2; }
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Master CSS Grid to create powerful, responsive layouts with ease!</p>
+        </div>
+    </div>
+</body>
+</html>
